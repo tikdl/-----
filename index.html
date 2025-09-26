@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikDL</title>
+    <link rel="icon" type="image/png" href="icons/TikDL_logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Premium fonts for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- Site Header -->
+   <header class="site-header">
+    <div class="header-container">
+        <!-- Logo section moved to the left -->
+        <div class="header-logo">
+            <img src="icons/TikDL_logo.svg" alt="TikDL Logo" width="32" height="32" class="logo-icon">
+            <span class="logo-text" onclick="location.reload();">TikDL</span>
+        </div>
+        
+        <!-- Navigation links -->
+        <nav class="header-nav">
+            <a href="about_us/index.html" class="nav-link">About Us</a>
+            <a href="terms_of_service/index.html" class="nav-link">Terms of Service</a>
+            <a href="privacy_policy/index.html" class="nav-link">Privacy Policy</a>
+            <a href="contact_us/index.html" class="nav-link">Contact Us</a>
+            
+        </nav>
+        
+        <!-- Existing icons moved to the right -->
+        <div class="header-icons">
+            <a href="#" class="header-icon" id="help-icon" title="Help & Information">
+                <img src="icons/help.svg" alt="Help Icon" width="24" height="24">
+            </a>
+            <a href="#" class="header-icon" id="settings-icon" title="Settings">
+                <img src="icons/settings.svg" alt="Settings Icon" width="24" height="24">
+            </a>
+        </div>
+    </div>
+</header>
+
+
+    <div class="background-shapes"></div>
+
+    <main class="container">
+        <!-- Left Panel - Input Section -->
+        <div class="left-panel">
+            <header>
+                <h1>TikDL: TikTok Video Downloader</h1>
+                <p>Paste a TikTok video link below to download it without a watermark.</p>
+            </header>
+
+            <form id="download-form">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-link"></i>
+                    <input type="text" id="tiktok-url" placeholder="Paste TikTok URL here..." required>
+                </div>
+                <button type="submit" id="submit-btn">
+                    <span class="btn-text">Fetch Video</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Panel - Results Section -->
+        <div class="right-panel">
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state">
+                <i class="fa-solid fa-video"></i>
+                <p>Video information will appear here</p>
+            </div>
+
+            <!-- Video Info Container -->
+            <div id="video-info" class="video-info-container" style="display: none;">
+                <img id="video-thumbnail" src="" alt="Video Thumbnail" loading="lazy">
+                <div class="info-text">
+                    <p id="video-title">Video Title Here</p>
+                    <small id="video-author">by @author</small>
+                </div>
+                <div class="download-buttons">
+                    <a href="#" id="download-video-btn" class="btn" download>
+                        <i class="fa-solid fa-video"></i> Download Video
+                    </a>
+                    <a href="#" id="download-audio-btn" class="btn" download>
+                        <i class="fa-solid fa-music"></i> Download Audio
+                    </a>
+                </div>
+            </div>
+
+            <div id="video-progress" class="download-progress">
+                <div class="progress-container">
+                    <div class="progress-bar" id="video-progress-bar">
+                        <div class="progress-text" id="video-progress-text">0%</div>
+                    </div>
+                </div>
+                <div class="progress-info">
+                    <span id="video-progress-info">Preparing download...</span>
+                    <span id="video-progress-speed"></span>
+                </div>
+            </div>
+
+            <div id="audio-progress" class="download-progress">
+                <div class="progress-container">
+                    <div class="progress-bar" id="audio-progress-bar">
+                        <div class="progress-text" id="audio-progress-text">0%</div>
+                    </div>
+                </div>
+                <div class="progress-info">
+                    <span id="audio-progress-info">Preparing download...</span>
+                    <span id="audio-progress-speed"></span>
+                </div>
+            </div>
+            
+            <!-- Error Message -->
+            <div id="error-message" class="error-container" style="display: none;">
+                <p>Could not fetch video. Please check the URL and try again. 🧐</p>
+            </div>
+
+            <!-- Success Message -->
+            <div id="success-message" class="success-container" style="display: none;">
+                <p></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Information Section Below Main Panel -->
+    <section class="info-below-section">
+        <div class="info-below-container">
+            
+            <!-- What is TikDL Section -->
+            <div class="info-block left-text">
+                <div class="info-content-text">
+                    <h2>What is TikDL?</h2>
+                    <p class="lead-text">The ultimate TikTok video downloader that puts content in your hands.</p>
+                    <p>TikDL is a powerful, free web-based tool designed to help you download TikTok videos without watermarks. Built with cutting-edge technology, it processes videos instantly while maintaining the highest quality possible.</p>
+                    <div class="feature-highlights">
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Lightning Fast Processing</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-shield-check"></i>
+                            <span>100% Safe & Secure</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            <span>Works on All Devices</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-visual">
+                    <img src="icons/tiktok-3d-large.svg" alt="3D TikTok Logo" class="info-3d-icon">
+                </div>
+            </div>
+
+            <!-- What Can it Do Section -->
+            <div class="info-block right-text">
+                <div class="info-visual">
+                    <img src="icons/features-3d.svg" alt="3D Features Icon" class="info-3d-icon">
+                </div>
+                <div class="info-content-text">
+                    <h2>What Can TikDL Do?</h2>
+                    <p class="lead-text">Unlock the full potential of TikTok content with our comprehensive features.</p>
+                    <div class="capabilities-grid">
+                        <div class="capability-item">
+                            <div class="capability-icon">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <div class="capability-text">
+                                <h4>HD Video Downloads</h4>
+                                <p>Download videos in original quality without any watermarks or compression.</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+                            <div class="capability-text">
+                                <h4>Audio Extraction</h4>
+                                <p>Extract high-quality audio tracks and save them as MP3 files for offline listening.</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">
+                                <i class="fa-solid fa-download"></i>
+                            </div>
+                            <div class="capability-text">
+                                <h4>Batch Processing</h4>
+                                <p>Process multiple videos efficiently with our optimized download engine.</p>
+                            </div>
+                        </div>
+                        <div class="capability-item">
+                            <div class="capability-icon">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div class="capability-text">
+                                <h4>Universal Support</h4>
+                                <p>Compatible with all TikTok video formats and regional variations worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How to Use Section -->
+            <div class="info-block left-text">
+                <div class="info-content-text">
+                    <h2>How to Use TikDL?</h2>
+                    <p class="lead-text">Download any TikTok video in just 4 simple steps.</p>
+                    <div class="steps-container">
+                        <div class="step-item">
+                            <div class="step-number">01</div>
+                            <div class="step-content">
+                                <h4>Copy TikTok Link</h4>
+                                <p>Open the TikTok app or website, find your desired video, and copy its URL using the share button.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">02</div>
+                            <div class="step-content">
+                                <h4>Paste URL Above</h4>
+                                <p>Return to TikDL and paste the copied link into the input field, then click "Fetch Video" to process.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">03</div>
+                            <div class="step-content">
+                                <h4>Choose Your Format</h4>
+                                <p>Select between high-quality video download (MP4) or audio-only extraction (MP3) based on your needs.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">04</div>
+                            <div class="step-content">
+                                <h4>Download & Enjoy</h4>
+                                <p>Your file will be processed instantly and downloaded directly to your device's default download folder.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-visual">
+                    <img src="icons/tutorial-3d.svg" alt="3D Tutorial Icon" class="info-3d-icon">
+                </div>
+            </div>
+
+            <!-- Why Choose TikDL Section -->
+            <div class="info-block right-text">
+                <div class="info-visual">
+                    <img src="icons/premium-3d.svg" alt="3D Premium Icon" class="info-3d-icon">
+                </div>
+                <div class="info-content-text">
+                    <h2>Why Choose TikDL?</h2>
+                    <p class="lead-text">Experience the difference with our premium features and unmatched reliability.</p>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-star"></i>
+                            <div>
+                                <strong>No Registration Required</strong>
+                                <span>Start downloading immediately without creating accounts or providing personal information.</span>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-infinity"></i>
+                            <div>
+                                <strong>Unlimited Downloads</strong>
+                                <span>Download as many videos as you want with no daily limits or restrictions.</span>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-eye-slash"></i>
+                            <div>
+                                <strong>Watermark-Free Results</strong>
+                                <span>Get clean videos without TikTok watermarks for professional use and sharing.</span>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-rocket"></i>
+                            <div>
+                                <strong>Blazing Fast Speed</strong>
+                                <span>Advanced servers ensure quick processing and download speeds for all file sizes.</span>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <i class="fa-solid fa-lock"></i>
+                            <div>
+                                <strong>Privacy Protected</strong>
+                                <span>We don't store your videos or personal data. Everything is processed securely and deleted immediately.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Settings Panel -->
+    <section class="settings-section" id="settings-section" style="display: none;">
+        <div class="settings-container">
+            <div class="settings-header">
+                <img src="icons/settings.svg" alt="Settings Icon" width="48" height="48" class="settings-logo">
+                <h2>Settings</h2>
+                <button class="close-settings" id="close-settings" title="Close Settings">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+
+            <div class="settings-content">
+                <!-- Appearance Settings -->
+                <div class="settings-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3>Appearance</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="dark-mode-toggle">Dark Mode</label>
+                            <span class="setting-description">Switch between light and dark themes</span>
+                        </div>
+                        <div class="toggle-switch">
+                        <input type="checkbox" id="dark-mode-toggle" class="toggle-input" checked>
+                        <label for="dark-mode-toggle" class="toggle-label">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="animations-toggle">Animations</label>
+                            <span class="setting-description">Enable smooth animations and transitions</span>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="animations-toggle" class="toggle-input" checked>
+                            <label for="animations-toggle" class="toggle-label">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Settings -->
+                <div class="settings-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+                    <h3>Download Preferences</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="auto-download-toggle">Auto Download</label>
+                            <span class="setting-description">Automatically start downloads after processing</span>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="auto-download-toggle" class="toggle-input">
+                            <label for="auto-download-toggle" class="toggle-label">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="quality-select">Default Quality</label>
+                            <span class="setting-description">Choose preferred video quality</span>
+                        </div>
+                        <select id="quality-select" class="setting-select">
+                            <option value="hd">HD (Best Quality)</option>
+                            <option value="sd">SD (Faster Download)</option>
+                            <option value="auto">Auto (Recommended)</option>
+                        </select>
+                    </div>
+                </div>
+
+                                <!-- Privacy Settings -->
+                <div class="settings-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-shield-alt"></i>
+                    </div>
+                    <h3>Privacy & Security</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="clear-history-toggle">Clear History</label>
+                            <span class="setting-description">Automatically clear download history on exit</span>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="clear-history-toggle" class="toggle-input" checked>
+                            <label for="clear-history-toggle" class="toggle-label">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="analytics-toggle">Analytics</label>
+                            <span class="setting-description">Help improve TikDL by sharing usage data</span>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="analytics-toggle" class="toggle-input">
+                            <label for="analytics-toggle" class="toggle-label">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div class="settings-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-cogs"></i>
+                    </div>
+                    <h3>Advanced</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="concurrent-downloads">Concurrent Downloads</label>
+                            <span class="setting-description">Maximum simultaneous downloads</span>
+                        </div>
+                        <select id="concurrent-downloads" class="setting-select">
+                            <option value="1">1 Download</option>
+                            <option value="2" selected>2 Downloads</option>
+                            <option value="3">3 Downloads</option>
+                            <option value="5">5 Downloads</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="timeout-select">Request Timeout</label>
+                            <span class="setting-description">Maximum wait time for video processing</span>
+                        </div>
+                        <select id="timeout-select" class="setting-select">
+                            <option value="30">30 seconds</option>
+                            <option value="60" selected>60 seconds</option>
+                            <option value="120">2 minutes</option>
+                            <option value="300">5 minutes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Share Section -->
+                <div class="settings-card share-section">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-share-alt"></i>
+                    </div>
+                    <h3>Share with Your Friends</h3>
+                    <p class="share-description">Help others discover TikDL and download their favorite TikTok videos!</p>
+                    
+                    <div class="social-share-buttons">
+                        <button class="share-btn twitter" id="share-twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                            <span>Twitter</span>
+                        </button>
+                        <button class="share-btn facebook" id="share-facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                            <span>Facebook</span>
+                        </button>
+                        <button class="share-btn whatsapp" id="share-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </button>
+                        <button class="share-btn telegram" id="share-telegram">
+                            <i class="fa-brands fa-telegram"></i>
+                            <span>Telegram</span>
+                        </button>
+                        <button class="share-btn reddit" id="share-reddit">
+                            <i class="fa-brands fa-reddit"></i>
+                            <span>Reddit</span>
+                        </button>
+                        <button class="share-btn copy-link" id="copy-link">
+                            <i class="fa-solid fa-link"></i>
+                            <span>Copy Link</span>
+                        </button>
+                    </div>
+
+                    <div class="share-stats">
+                        <div class="stat-item">
+                            <i class="fa-solid fa-users"></i>
+                            <span>10K+ Happy Users</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fa-solid fa-download"></i>
+                            <span>1M+ Downloads</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fa-solid fa-star"></i>
+                            <span>4.9/5 Rating</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Settings -->
+                <div class="settings-actions">
+                    <button class="reset-btn" id="reset-settings">
+                        <i class="fa-solid fa-refresh"></i>
+                        Reset to Defaults
+                    </button>
+                    <div class="version-info">
+                        <span>TikDL v2.1.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Modal (existing) -->
+    <section class="info-section" id="info-section" style="display: none;">
+        <div class="info-container">
+            <div class="info-header">
+                <img src="icons/tiktok-3d.svg" alt="3D TikTok Logo" width="48" height="48" class="info-logo">
+                <h2>About TikDL</h2>
+                <button class="close-info" id="close-info" title="Close Information">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+
+            <div class="info-content">
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-info-circle"></i>
+                    </div>
+                    <h3>What is TikDL?</h3>
+                    <p>TikDL is a free, web-based TikTok video downloader that allows you to save TikTok videos without watermarks directly to your device. No registration required, completely free to use.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3>What Can it do?</h3>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-video"></i> Download HD videos without watermarks</li>
+                        <li><i class="fa-solid fa-music"></i> Extract audio as MP3 files</li>
+                        <li><i class="fa-solid fa-mobile-alt"></i> Works on all devices (mobile, tablet, desktop)</li>
+                        <li><i class="fa-solid fa-bolt"></i> Fast processing and download speeds</li>
+                        <li><i class="fa-solid fa-shield-alt"></i> Safe and secure - no data stored</li>
+                        <li><i class="fa-solid fa-globe"></i> Supports all TikTok video formats</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-question-circle"></i>
+                    </div>
+                    <h3>How to use it?</h3>
+                    <ol class="steps-list">
+                        <li>
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>Copy TikTok URL</strong>
+                                <p>Open TikTok app/website, find the video you want, and copy its link</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>Paste URL Here</strong>
+                                <p>Paste the copied link into the input field above and click "Fetch Video"</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Choose Format</strong>
+                                <p>Select either "Download Video" for MP4 or "Download Audio" for MP3</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <strong>Save to Device</strong>
+                                <p>The file will automatically download to your device's download folder</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="info-card disclaimer">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Important Notice</h3>
+                    <p><strong>This service RESPECT TikTok T&C's.</strong> We do not imply piracy and we are not accountable for media copyrights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><p style="display: flex; align-items: center;">
+  <img width="auto" height="18" src="https://img.icons8.com/3d-fluency/94/telegram.png" alt="telegram" style="vertical-align: middle; margin-right: 5px;"/> | Mrblack1209
+</p>
+
+</footer>
+
+<!-- NEW: Mobile Navigation Overlay -->
+<section class="mobile-nav-overlay" id="mobile-nav-overlay" style="display: none;">
+    <div class="mobile-nav-container">
+        <div class="mobile-nav-header">
+            <div class="header-logo">
+                <img src="icons/TikDL_logo.svg" alt="TikDL Logo" width="32" height="32" class="logo-icon">
+                <span class="logo-text">TikDL</span>
+            </div>
+            <button class="close-mobile-nav" id="close-mobile-nav" title="Close Menu">
+                <i class="fa-solid fa-times"></i>
+            </button>
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="#" id="mobile-nav-help" class="nav-link">
+                <i class="fa-solid fa-circle-info"></i> Help & Information
+            </a>
+            <a href="#" id="mobile-nav-settings" class="nav-link">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+            <a href="#download-form" id="mobile-nav-download" class="nav-link">
+                <i class="fa-solid fa-download"></i> Download Video
+            </a>
+            <a href=".info-below-section" id="mobile-nav-what-is" class="nav-link">
+                <i class="fa-solid fa-question-circle"></i> What is TikDL?
+            </a>
+            <a href=".info-below-section" id="mobile-nav-what-can" class="nav-link">
+                <i class="fa-solid fa-lightbulb"></i> What Can it Do?
+            </a>
+            <a href=".info-below-section" id="mobile-nav-how-to" class="nav-link">
+                <i class="fa-solid fa-book"></i> How to Use?
+            </a>
+            <a href=".info-below-section" id="mobile-nav-why-choose" class="nav-link">
+                <i class="fa-solid fa-award"></i> Why Choose TikDL?
+            </a>
+        </nav>
+    </div>
+</section>
+
+<!-- Mobile Floating Action Buttons -->
+<div class="mobile-fab-container">
+    <a href="#" id="mobile-help-icon" class="mobile-fab" data-tooltip="Help & Info">
+        <i class="fas fa-question-circle"></i>
+    </a>
+    <a href="#" id="mobile-settings-icon" class="mobile-fab" data-tooltip="Settings">
+        <i class="fas fa-cog"></i>
+    </a>
+</div>
+
+
+<h5 class="copytikdl">©️ 2025 TikDL - TikTok Video Downloader</h5>
+    <script src="script.js"></script>
+</body>
+</html>
